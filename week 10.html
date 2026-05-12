@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shakti Poudel | Cybersecurity Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0d1117;color:#e6edf3;line-height:1.7;transition:background-color 0.5s ease}
+html{scroll-behavior:smooth}
+a{text-decoration:none;color:#58a6ff}
+
+nav{position:fixed;top:0;width:100%;background:#161b22;padding:18px 60px;display:flex;justify-content:space-between;align-items:center;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,0.5);}
+nav h2{color:#58a6ff;font-weight:600}
+nav a{margin-left:25px;font-weight:400;transition:color 0.3s ease}
+nav a:hover{color:#ffffff}
+
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;background:linear-gradient(120deg,#0d1117,#161b22);}
+.hero h1{font-size:52px;margin-bottom:20px;animation:fadeInDown 1s ease forwards;opacity:0}
+.hero p{font-size:20px;color:#9da5b4;animation:fadeInUp 1.2s ease 0.3s forwards;opacity:0}
+.hero-btns{margin-top:30px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 1.2s ease 0.6s forwards;opacity:0}
+
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.btn{padding:12px 28px;border-radius:8px;border:2px solid #58a6ff;font-weight:600;cursor:pointer;transition:all 0.35s ease;font-size:15px}
+.btn-primary{background:#58a6ff;color:#0d1117}
+.btn-primary:hover{background:#1f6feb;border-color:#1f6feb;transform:translateY(-3px);box-shadow:0 8px 20px rgba(88,166,255,0.3)}
+.btn-outline{background:transparent;color:#58a6ff}
+.btn-outline:hover{background:#58a6ff;color:#0d1117;transform:translateY(-3px)}
+
+.section{padding:90px 80px}
+.section h2{font-size:32px;margin-bottom:25px;border-left:5px solid #58a6ff;padding-left:15px;}
+
+.about{display:flex;gap:50px;align-items:center;}
+.about img{width:180px;border-radius:50%;border:4px solid #58a6ff;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;margin-top:40px;}
+.card{background:#161b22;border-radius:12px;overflow:hidden;transition:0.4s;box-shadow:0 5px 15px rgba(0,0,0,0.4);}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;height:200px;object-fit:cover;}
+.card-content{padding:20px}
+.card-content h3{color:#58a6ff;margin-bottom:10px}
+.card-content .switch-btn{margin-top:12px;padding:8px 16px;background:#1f2937;border:1px solid #30363d;border-radius:6px;color:#58a6ff;cursor:pointer;font-size:13px;transition:all 0.3s ease}
+.card-content .switch-btn:hover{background:#58a6ff;color:#0d1117}
+
+table{width:100%;margin-top:30px;border-collapse:collapse;border-radius:10px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.4);}
+th{background:#58a6ff;color:#0d1117;padding:15px;text-align:left;}
+td{padding:15px;background:#161b22;border-bottom:1px solid #30363d;}
+tr:hover td{background:#1f2937}
+
+form{margin-top:30px;max-width:500px;}
+form input,form select,form textarea{width:100%;padding:12px;margin-bottom:6px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:white;transition:border-color 0.3s ease}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:#58a6ff}
+.field-msg{font-size:12px;margin-bottom:12px;min-height:18px;padding-left:4px}
+.field-msg.ok{color:#3fb950}
+.field-msg.err{color:#f85149}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:90px}
+.pw-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#58a6ff;cursor:pointer;font-size:13px;padding:4px 8px}
+form button[type="submit"]{padding:12px;width:100%;background:#58a6ff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:15px;transition:all 0.35s ease;color:#0d1117;margin-top:6px}
+form button[type="submit"]:hover{background:#1f6feb;transform:translateY(-2px);box-shadow:0 6px 18px rgba(88,166,255,0.3)}
+
+#cyber-tips{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.tip-card{background:#161b22;border-radius:10px;padding:18px;border-left:4px solid #58a6ff;animation:fadeInUp 0.6s ease forwards;opacity:0}
+.tip-card h4{color:#58a6ff;margin-bottom:8px;font-size:15px}
+.tip-card p{font-size:13px;color:#9da5b4}
+.fetch-status{color:#9da5b4;font-style:italic;margin-top:10px}
+
+audio{margin-top:10px;width:100%;max-width:500px}
+iframe{border-radius:10px;margin-top:10px}
+
+footer{text-align:center;padding:40px;background:#161b22;margin-top:60px;color:#9da5b4;}
+
+@media(max-width:768px){
+  .about{flex-direction:column;text-align:center}
+  .section{padding:70px 30px}
+  nav{padding:15px 25px}
+  .hero h1{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>Shakti Poudel</h2>
+  <div>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#threats">Cyber Tips</a>
+    <a href="#media">Media</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Cybersecurity Portfolio</h1>
+    <p>Secure Web Design • Network Defence • Digital Forensics</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">View My Work</button>
+      <button class="btn btn-outline" id="bgBtn">🎨 Random Background</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>About Me</h2>
+  <div class="about">
+    <img src="R.jpeg" alt="Shakti Poudel">
+    <p>Cybersecurity student focused on secure system design, ethical hacking practices, network protection, and digital forensics. This portfolio showcases hands-on projects developed during ICT807 Web Technologies.</p>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+
+    <div class="card">
+      <img id="img1" src="for1.jpeg">
+      <div class="card-content">
+        <h3>Secure Login System</h3>
+        <p>Authentication with encryption and validation.</p>
+        <button class="switch-btn" onclick="switchImg('img1','for1.jpeg','for2.jpeg',this)">🔄 Switch Image</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img id="img2" src="for2.jpeg">
+      <div class="card-content">
+        <h3>Network Monitoring Tool</h3>
+        <p>Traffic monitoring and packet analysis.</p>
+        <button class="switch-btn" onclick="switchImg('img2','for2.jpeg','for3.jpeg',this)">🔄 Switch Image</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img id="img3" src="for3.jpeg">
+      <div class="card-content">
+        <h3>Firewall Lab</h3>
+        <p>Firewall configuration and rule testing.</p>
+        <button class="switch-btn" onclick="switchImg('img3','for3.jpeg','for1.jpeg',this)">🔄 Switch Image</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <h2>Cybersecurity Skills</h2>
+  <table>
+    <tr><th>Skill Area</th><th>Tools Used</th><th>Level</th></tr>
+    <tr><td>Network Security</td><td>Wireshark, pfSense</td><td>Intermediate</td></tr>
+    <tr><td>Secure Coding</td><td>HTML, CSS, JS</td><td>Intermediate</td></tr>
+    <tr><td>Digital Forensics</td><td>OS Forensics</td><td>Beginner</td></tr>
+    <tr><td>JavaScript</td><td>DOM, Events</td><td>Intermediate</td></tr>
+    <tr><td>API Integration</td><td>Fetch API</td><td>Beginner</td></tr>
+  </table>
+</section>
+
+<section class="section" id="threats">
+  <h2>Live Cybersecurity Tips</h2>
+  <button class="btn btn-outline" id="fetchBtn">🔄 Load Tips</button>
+  <p class="fetch-status" id="fetchStatus"></p>
+  <div id="cyber-tips"></div>
+</section>
+
+<section class="section" id="media">
+  <h2>Multimedia</h2>
+
+  <h3>Background Music</h3>
+  <audio controls loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+  </audio>
+
+  <h3>Cybersecurity Video</h3>
+  <iframe width="100%" height="400"
+    src="https://www.youtube.com/embed/Omdf4okU8Ec"
+    allowfullscreen></iframe>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact Form</h2>
+  <form id="contactForm" onsubmit="handleSubmit(event)">
+
+    <input type="text" id="nameField" placeholder="Full Name" required oninput="validateName()">
+    <p class="field-msg" id="nameMsg"></p>
+
+    <input type="email" id="emailField" placeholder="Email" required oninput="validateEmail()">
+    <p class="field-msg" id="emailMsg"></p>
+
+    <div class="pw-wrap">
+      <input type="password" id="pwField" placeholder="Password">
+      <button type="button" class="pw-toggle" id="pwToggleBtn">Show</button>
+    </div>
+
+    <button type="submit">Send Message</button>
+    <p class="field-msg ok" id="submitMsg"></p>
+  </form>
+</section>
+
+<footer>
+  © 2026 Shakti Poudel — Cybersecurity Portfolio
+</footer>
+
+<script>
+
+document.getElementById('bgBtn').addEventListener('click', function () {
+  let hex = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+  document.body.style.backgroundColor = hex;
+  this.textContent = '🎨 BG: ' + hex;
+});
+
+const imgToggles = {};
+function switchImg(imgId, src1, src2, btn) {
+  if (!imgToggles[imgId]) imgToggles[imgId] = true;
+  imgToggles[imgId] = !imgToggles[imgId];
+  document.getElementById(imgId).src = imgToggles[imgId] ? src2 : src1;
+  btn.textContent = imgToggles[imgId] ? '↩ Original' : '🔄 Switch Image';
+}
+
+document.getElementById('pwToggleBtn').addEventListener('click', function () {
+  const pw = document.getElementById('pwField');
+  pw.type = pw.type === 'password' ? 'text' : 'password';
+  this.textContent = pw.type === 'password' ? 'Show' : 'Hide';
+});
+
+function validateName() {
+  const val = document.getElementById('nameField').value.trim();
+  const msg = document.getElementById('nameMsg');
+  msg.textContent = val.length < 2 ? '✗ Invalid name' : '✓ Looks good';
+  msg.className = val.length < 2 ? 'field-msg err' : 'field-msg ok';
+}
+
+function validateEmail() {
+  const val = document.getElementById('emailField').value.trim();
+  const msg = document.getElementById('emailMsg');
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  msg.textContent = re.test(val) ? '✓ Valid email' : '✗ Invalid email';
+  msg.className = re.test(val) ? 'field-msg ok' : 'field-msg err';
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('submitMsg').textContent = '✓ Message sent!';
+  e.target.reset();
+}
+
+const tips = [
+  {title:"Strong Passwords",body:"Use mixed characters"},
+  {title:"Enable 2FA",body:"Extra security layer"},
+  {title:"Avoid Phishing",body:"Don’t click unknown links"}
+];
+
+document.getElementById('fetchBtn').addEventListener('click', function () {
+  const container = document.getElementById('cyber-tips');
+  container.innerHTML = '';
+  tips.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'tip-card';
+    card.innerHTML = `<h4>${t.title}</h4><p>${t.body}</p>`;
+    container.appendChild(card);
+  });
+});
+
+</script>
+
+</body>
+</html>
